@@ -1,0 +1,428 @@
+<!-- не текст узнал как у иишки взять (грубо говоря визуальные штучки всякие, она сказала можно ссылкой этой пользоваться, показала пример, я попробовал, но не особо получилось, попросил ее сделать все спец фрагменты p. s. sorry)-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e9eef3;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2a3a;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+    }
+    .logo i {
+      font-size: 1.8rem;
+      color: #3b82f6;
+      background: #eff6ff;
+      padding: 0.4rem;
+      border-radius: 14px;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #f8fafc;
+      padding: 0.4rem 1rem 0.4rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #e2edff;
+    }
+    .user-info i {
+      font-size: 1.2rem;
+      color: #3b82f6;
+    }
+    .user-email {
+      font-weight: 500;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+      background: #ffffff;
+      flex: 1;
+    }
+
+    .sidebar {
+      background: #fefefe;
+      border-right: 1px solid #eef2f6;
+      padding: 2rem 1rem 2rem 1.5rem;
+    }
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-weight: 500;
+      color: #334155;
+      transition: all 0.2s ease;
+      cursor: default;
+      font-size: 1rem;
+    }
+    .nav-item i {
+      width: 1.6rem;
+      font-size: 1.25rem;
+      color: #5b6e8c;
+      transition: color 0.2s;
+    }
+    .nav-item span {
+      flex: 1;
+    }
+    .nav-item.active {
+      background: #eff6ff;
+      color: #1e4bd2;
+      font-weight: 600;
+    }
+    .nav-item.active i {
+      color: #1e4bd2;
+    }
+    .nav-item:not(.active):hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .nav-item:not(.active):hover i {
+      color: #3b82f6;
+    }
+
+    .email-section {
+      background: #ffffff;
+      padding: 1.5rem 1.8rem;
+    }
+    .email-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #eef2f8;
+    }
+    .email-list-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .email-list-header h2 i {
+      font-size: 1.2rem;
+      color: #3b82f6;
+    }
+    .email-count {
+      background: #eef2ff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1e40af;
+    }
+    .email-list-container {
+      display: flex;
+      flex-direction: column;
+    }
+    .email-item {
+      display: grid;
+      grid-template-columns: 32px minmax(150px, 200px) 1fr 100px;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0.5rem;
+      border-bottom: 1px solid #edf2f7;
+      transition: background 0.15s ease;
+      cursor: default;
+    }
+    .email-item:hover {
+      background: #fafcff;
+      border-radius: 12px;
+    }
+    .email-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .email-icon i {
+      font-size: 1.4rem;
+      color: #6c86a3;
+    }
+    .email-sender {
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .email-subject {
+      font-size: 0.95rem;
+      color: #1e2a3a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .email-subject strong {
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .email-subject .preview {
+      color: #5b6e8c;
+      margin-left: 0.3rem;
+    }
+    .email-date {
+      font-size: 0.8rem;
+      color: #5f7f9e;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 800px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #eef2f6;
+        padding: 1rem 1rem;
+      }
+      .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 0.5rem;
+      }
+      .nav-item {
+        flex: 0 1 auto;
+        padding: 0.6rem 1rem;
+        border-radius: 40px;
+        background: #f8fafc;
+      }
+      .nav-item.active {
+        background: #e0e7ff;
+      }
+      .email-section {
+        padding: 1.2rem;
+      }
+      .email-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 1rem 0;
+        position: relative;
+      }
+      .email-icon {
+        position: absolute;
+        left: 0;
+        top: 1rem;
+      }
+      .email-sender {
+        padding-left: 2.2rem;
+        font-size: 0.95rem;
+        width: 100%;
+      }
+      .email-subject {
+        white-space: normal;
+        word-break: break-word;
+        width: 100%;
+        padding-left: 2.2rem;
+        font-size: 0.9rem;
+      }
+      .email-date {
+        text-align: left;
+        padding-left: 2.2rem;
+        font-size: 0.7rem;
+        margin-top: 0.2rem;
+      }
+      .email-item {
+        grid-template-columns: unset;
+      }
+    }
+
+    @media (max-width: 800px) and (min-width: 550px) {
+      .email-sender, .email-subject, .email-date {
+        padding-left: 2.5rem;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
+    .app {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-envelope-open-text"></i>
+      <span>MY MAIL</span>
+    </div>
+    <div class="user-info">
+      <i class="fas fa-user-circle"></i>
+      <span class="user-email">user@mymail.com</span>
+    </div>
+  </header>
+  <div class="main-layout">
+    <aside class="sidebar">
+      <ul class="nav-menu">
+        <li class="nav-item active">
+          <i class="fas fa-inbox"></i>
+          <span>Incoming</span>
+        </li>
+        <li class="nav-item">
+          <i class="fas fa-paper-plane"></i>
+          <span>Outgoing</span>
+        </li>
+        <li class="nav-item">
+          <i class="fas fa-file-alt"></i>
+          <span>Drafts</span>
+        </li>
+        <li class="nav-item">
+          <i class="fas fa-trash-alt"></i>
+          <span>Spam</span>
+        </li>
+      </ul>
+    </aside>
+    <section class="email-section">
+      <div class="email-list-header">
+        <h2>
+          <i class="fas fa-envelope"></i> 
+          Входящие
+        </h2>
+        <div class="email-count">8 писем</div>
+      </div>
+      <div class="email-list-container">
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-user-circle"></i></div>
+          <div class="email-sender">me, Alex</div>
+          <div class="email-subject">
+            <strong>Trip to South America</strong>
+            <span class="preview">- Suspendisse ut sapien non arcu rutrum t...</span>
+          </div>
+          <div class="email-date">12 апр</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-user-circle"></i></div>
+          <div class="email-sender">me, John</div>
+          <div class="email-subject">
+            <strong>Santa Monica trip</strong>
+            <span class="preview">- Cras accumsan lacus quis urna ultricies, vel fi...</span>
+          </div>
+          <div class="email-date">10 апр</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-birthday-cake"></i></div>
+          <div class="email-sender">Birthday Planner</div>
+          <div class="email-subject">
+            <strong>Birthday party</strong>
+            <span class="preview">- Приглашение и меню праздника</span>
+          </div>
+          <div class="email-date">20.04.2019</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-file-pdf"></i></div>
+          <div class="email-sender">Mavi White</div>
+          <div class="email-subject">
+            <strong>Report (march 2019)</strong>
+            <span class="preview">- Финансовые показатели и графики</span>
+          </div>
+          <div class="email-date">25 мар</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-user-circle"></i></div>
+          <div class="email-sender">me, Elena</div>
+          <div class="email-subject">
+            <strong>Duis semper augue</strong>
+            <span class="preview">- Nunc finibus sem vel odio mattis</span>
+          </div>
+          <div class="email-date">18 мар</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-user-tie"></i></div>
+          <div class="email-sender">Bill, John</div>
+          <div class="email-subject">
+            <strong>Ut congue purus</strong>
+            <span class="preview">- Ut sit amet eros hendrerit, posuere arcu sed, v...</span>
+          </div>
+          <div class="email-date">15 мар</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-user-astronaut"></i></div>
+          <div class="email-sender">Stive</div>
+          <div class="email-subject">
+            <strong>Phasellus quis velit tincidunt</strong>
+            <span class="preview">- Lorem ipsum dolor sit amet consectetur</span>
+          </div>
+          <div class="email-date">10 мар</div>
+        </div>
+        <div class="email-item">
+          <div class="email-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="email-sender">Mavi White</div>
+          <div class="email-subject">
+            <strong>Report (february 2019)</strong>
+            <span class="preview">- Ежемесячный отчет, KPI и аналитика</span>
+          </div>
+          <div class="email-date">20 фев</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

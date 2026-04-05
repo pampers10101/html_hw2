@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background-color: #2a363b;
+}
+
+.container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.breadcrumb {
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.breadcrumb a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 40px;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details {
+    display: flex;
+    gap: 20px;
+}
+
+.left-col, .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.details p {
+    margin: 0;
+    font-size: 14px;
+    color: #fff;
+}
+
+.details span {
+    font-weight: bold;
+}
+
+.details a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.details a:hover {
+    text-decoration: underline;
+}
+
+/* Для экранов ≤ 600px — два столбика */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .details {
+        flex-direction: column; /* Столбики */
+        gap: 10px;
+    }
+
+    .left-col, .right-col {
+        width: 100%; /* Каждый блок на полной ширине */
+    }
+
+    .details p {
+        font-size: 12px;
+    }
+}
